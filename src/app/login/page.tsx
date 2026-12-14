@@ -35,11 +35,12 @@ export default function LoginPage() {
       // /onboarding sends the platform owner to /admin and shows other users a "no shop yet" note.
       router.replace(shops?.length ? safeNextPath : "/onboarding");
       router.refresh();
-        } catch (caught) {
+    } catch (caught) {
       const missingEnv = caught instanceof Error && caught.message.includes("environment variables are missing");
       setError(missingEnv
         ? "Supabase is not configured in this build. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as build variables, then redeploy."
-        : "Could not connect. Check your Supabase settings and try again.");} finally {
+        : "Could not connect. Check your Supabase settings and try again.");
+    } finally {
       setLoading(false);
     }
   }
